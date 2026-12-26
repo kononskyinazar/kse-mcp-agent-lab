@@ -1,5 +1,10 @@
 # Procurement red-flag screening agent — MCP integration lab
 
+Helps an analyst decide which public tenders in Ukraine deserve a closer look. It checks
+real Prozorro records against written rules, shows the evidence behind every flag, and
+asks a person before it saves a serious finding. A flag is a reason to look, not proof of
+wrongdoing. The bundled dataset has 533 real tenders from four public buyers.
+
 Coursework for **MCP Integration: Student Assignment**
 ([assignment text](docs/assignment-original.md)).
 
@@ -131,7 +136,7 @@ the policy.
 | `demo-vault/` | The committed Obsidian vault: watchlist, one seeded finding, and the run log the agent appends |
 | `fixtures/` | Recorded API responses for offline replay |
 | `scripts/` | Dataset harvest, fixture recording, tool-contract generation |
-| `tests/` | 118 tests |
+| `tests/` | 153 tests |
 | `docs/` | Tool contracts, design rationale, defence checklist, reviews |
 
 ## The dataset
@@ -196,7 +201,7 @@ request per second and backs off exponentially with jitter, ending in
 .venv/bin/python -m pytest -q
 ```
 
-118 tests cover the backoff and replay paths, the harvest sweep, the concentration and
+153 tests cover the backoff and replay paths, the harvest sweep, the concentration and
 streak arithmetic, every red-flag rule, the tool contracts, the agent's branch logic, and
 the documentation itself — `tests/test_documentation.py` fails if the tool contracts drift
 from the code or if anything that looks like a key is committed.
